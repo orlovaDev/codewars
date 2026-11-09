@@ -11,15 +11,22 @@
 
 // ✅ РЕШЕНИЕ1:
 
+// function findOutlier(integers) {
+//   let even = []
+//   let odd = []
+//   for (const el of integers) {
+//     if (el % 2 === 0) {
+//       even.push(el);
+//     } else {
+//       odd.push(el);
+//     }
+//   }
+//   return even.length === 1 ? even[0] : odd[0]
+// }
+
 function findOutlier(integers) {
-  let even = []
-  let odd = []
-  for (const el of integers) {
-    if (el % 2 === 0) {
-      even.push(el);
-    } else {
-      odd.push(el);
-    }
-  }
-  return even.length === 1 ? even[0] : odd[0]
+  const even = integers.filter(el => el % 2 === 0);
+  const odd = integers.filter(el => el % 2 !== 0);
+
+  return even.length === 1 ? even[0] : odd[0];
 }
