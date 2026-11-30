@@ -10,8 +10,22 @@
 //
 // "The_Stealth-Warrior" преобразуется в "TheStealthWarrior"
 
-// ✅ РЕШЕНИЕ:
+// ✅ РЕШЕНИЕ1:
+
+// function toCamelCase(str) {
+//   return str.replace(/[-_](.)/g, (_, char) => char.toUpperCase());
+// }
+
+// ✅ РЕШЕНИЕ2:
 
 function toCamelCase(str) {
-  return str.replace(/[-_](.)/g, (_, char) => char.toUpperCase());
+  return str
+    .split(/[-_]/) // Разбиваем строку на массив слов по дефису или подчеркиванию
+    .map((word, index) => {
+      // Первое слово (индекс 0) возвращаем без изменений
+      if (index === 0) return word;
+      // Для остальных: первую букву делаем заглавной + добавляем остаток слова
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(''); // Склеиваем массив обратно в строку
 }
